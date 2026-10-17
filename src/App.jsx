@@ -1,5 +1,5 @@
-
 import { useState } from "react";
+import OutfitRecommendations from "./OutfitRecommendationCard";
 import "./style-twin.css";
 
 const initialPreferences = {
@@ -582,6 +582,10 @@ function ResultsDashboard({
               <span key={`${item}-${index}`}>{item}</span>
             ))}
         </div>
+        <OutfitRecommendations
+                preferences={preferences}
+                bodyResult={bodyResult}
+              />
       </section>
 
       <footer className="results-actions">
