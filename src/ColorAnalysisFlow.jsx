@@ -120,7 +120,7 @@ export default function ColorAnalysisFlow({
       formData.append("photo", localPhoto);
       formData.append("questionnaire", JSON.stringify(questionnaire));
 
-      const response = await fetch("http://localhost:8000/analyze-color", {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/analyze-color`, {
         method: "POST",
         body: formData,
       });

@@ -200,7 +200,7 @@ export default function StudioUploadStep({
       if (inseam) mPayload.inseam_cm = inseam;
       formData.append("measurements", JSON.stringify(mPayload));
 
-      const res = await fetch("http://localhost:8000/analyze-studio", {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/analyze-studio`, {
         method: "POST",
         body: formData,
       });

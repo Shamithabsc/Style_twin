@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import "./celebrity-matches.css";
 
-const API_BASE = "http://localhost:8000";
+const API_BASE = import.meta.env.VITE_API_URL;
 
 const WEIGHT_LABELS = [
   ["body_shape", "Body shape"],
