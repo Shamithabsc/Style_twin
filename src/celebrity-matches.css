@@ -1,0 +1,360 @@
+/* Expanded Celebrity Reference Match Cards & Demo Directory */
+
+.cm-disclaimer {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 15px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  border: 1px solid #e7d6c6;
+  background: #fdf8f2;
+  color: #6b5644;
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.cm-disclaimer-dot {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f0dfd0;
+  color: #8b5c34;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.cm-disclaimer strong {
+  display: block;
+  color: #543e2d;
+  margin-bottom: 2px;
+}
+
+.cm-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.cm-inputs-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11px;
+  color: #7c6f70;
+}
+
+.cm-input-tag {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #f5ece8;
+  border: 1px solid #e7d7d3;
+  color: #6b4e53;
+  font-weight: 600;
+}
+
+.cm-weights-panel {
+  margin-bottom: 18px;
+  padding: 16px;
+  border-radius: 13px;
+  border: 1px solid #eadbd8;
+  background: #fffaf8;
+}
+
+.cm-weights-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.cm-weight-control label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: #4f4142;
+  margin-bottom: 4px;
+}
+
+.cm-weight-control input[type="range"] {
+  width: 100%;
+  accent-color: #a85d68;
+}
+
+.cm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cm-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border-radius: 15px;
+  border: 1px solid #eadbd8;
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(80, 48, 45, 0.04);
+  min-width: 0;
+}
+
+.cm-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cm-avatar {
+  flex: 0 0 50px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #f3e2df 0%, #e4c5c0 100%);
+  color: #7c424c;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  border: 1px solid #e1ccc8;
+}
+
+.cm-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cm-name-block {
+  flex: 1;
+  min-width: 0;
+}
+
+.cm-name-block h4 {
+  margin: 0 0 3px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 19px;
+  font-weight: 500;
+  color: #2f2526;
+  overflow-wrap: anywhere;
+}
+
+.cm-meta-line {
+  font-size: 11px;
+  color: #7c6f70;
+}
+
+.cm-score-box {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.cm-score-box strong {
+  display: block;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 25px;
+  font-weight: 500;
+  color: #82434d;
+  line-height: 1;
+}
+
+.cm-score-box small {
+  display: block;
+  font-size: 9.5px;
+  color: #8b7b7a;
+  margin-top: 3px;
+}
+
+.cm-attrs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cm-attr {
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: #faf5f2;
+  border: 1px solid #efe3df;
+}
+
+.cm-attr span {
+  display: block;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #937d7d;
+  margin-bottom: 2px;
+}
+
+.cm-attr strong {
+  display: block;
+  font-size: 11.5px;
+  color: #352b2d;
+  line-height: 1.35;
+}
+
+.cm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cm-chip {
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  background: #f2e4e1;
+  color: #743f48;
+  font-weight: 600;
+}
+
+.cm-chip.partial {
+  background: #f6f2ed;
+  border: 1px solid #e6ddd4;
+  color: #6b5f58;
+  font-weight: 500;
+}
+
+.cm-explanation {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #675959;
+}
+
+.cm-palette-strip {
+  display: flex;
+  gap: 4px;
+}
+
+.cm-palette-strip span {
+  flex: 1;
+  height: 16px;
+  border-radius: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.cm-provenance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 9px;
+  border-top: 1px dashed #ecdeda;
+  font-size: 10px;
+  color: #8b7b7a;
+}
+
+.cm-demo-badge {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f7eadb;
+  color: #7a522a;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* Filters for Browse Directory */
+.cm-filters {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.cm-filters input,
+.cm-filters select {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 11px;
+  border: 1px solid #e4d5d1;
+  border-radius: 9px;
+  background: #fffdfb;
+  color: #332b2b;
+  font: inherit;
+  font-size: 12px;
+}
+
+/* Excel Reference Swatch Section inside ColorResultsView */
+.ca-excel-ref-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ca-excel-swatch {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e8dad6;
+  background: #fff;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  transition: transform 0.14s ease;
+}
+
+.ca-excel-swatch:hover {
+  transform: translateY(-2px);
+}
+
+.ca-excel-swatch-fill {
+  height: 54px;
+}
+
+.ca-excel-swatch-meta {
+  padding: 8px 9px;
+}
+
+.ca-excel-swatch-meta strong {
+  display: block;
+  font-size: 10.5px;
+  color: #352b2d;
+}
+
+.ca-excel-swatch-meta code {
+  font-size: 10px;
+  color: #847474;
+}
+
+@media (max-width: 860px) {
+  .cm-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cm-weights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cm-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ca-excel-ref-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .cm-filters,
+  .cm-attrs,
+  .cm-weights-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ca-excel-ref-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

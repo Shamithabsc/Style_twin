@@ -4,10 +4,12 @@ import "./outfit-recommendations.css";
 export default function OutfitRecommendations({
   preferences,
   bodyResult,
+  colorProfile = null,
 }) {
   const outfits = getPersonalizedOutfits({
     preferences,
     bodyResult,
+    colorProfile,
   });
 
   return (
@@ -42,15 +44,41 @@ export default function OutfitRecommendations({
             </div>
 
             <div className="outfit-colors">
-              <strong>Suggested colours</strong>
+              <strong>
+                {outfit.colorSeasonName
+                  ? `Suggested colours (${outfit.colorSeasonName})`
+                  : "Suggested colours"}
+              </strong>
               <div className="outfit-color-list">
-                {outfit.colors.map((color) => (
-                  <span className="outfit-color" key={color}>
-                    {color}
-                  </span>
-                ))}
+                {outfit.colorSwatches?.length > 0
+                  ? outfit.colorSwatches.map((swatch) => (
+                      <span
+                        className="outfit-color outfit-color-swatch"
+                        key={`${outfit.id}-${swatch.hex}`}
+                        title={`${swatch.name} (${swatch.hex})`}
+                      >
+                        <i
+                          className="outfit-swatch-dot"
+                          style={{ backgroundColor: swatch.hex }}
+                          aria-hidden="true"
+                        />
+                        {swatch.name}
+                      </span>
+                    ))
+                  : outfit.colors.map((color) => (
+                      <span className="outfit-color" key={color}>
+                        {color}
+                      </span>
+                    ))}
               </div>
             </div>
+
+            {outfit.colorTip && (
+              <div className="outfit-tip">
+                <strong>Colour harmony tip</strong>
+                <p>{outfit.colorTip}</p>
+              </div>
+            )}
 
             <div className="outfit-tip">
               <strong>Styling tip</strong>

@@ -190,13 +190,14 @@ function getOutfitTemplates(occasion) {
 export function getPersonalizedOutfits({
   preferences = {},
   bodyResult = null,
+  colorProfile = null,
 } = {}) {
   const occasion = preferences.occasion || "Everyday wear";
   const budget = preferences.budget || "Affordable";
   const aesthetic = preferences.aesthetic || "Versatile";
   const selectedColor = preferences.colors || preferences.color;
 
-  const colors =
+  const defaultColors =
     !selectedColor ||
     normalize(selectedColor).includes("help me discover")
       ? DEFAULT_COLORS
@@ -204,16 +205,47 @@ export function getPersonalizedOutfits({
         ? selectedColor
         : [selectedColor];
 
-  return getOutfitTemplates(occasion).map((outfit, index) => ({
-    ...outfit,
-    id: String(index + 1),
-    occasion,
-    budget,
-    aesthetic,
-    colors,
-    bodyTip: getFitTip(getBodyShape(bodyResult)),
-    budgetTip: normalize(budget).includes("premium")
-      ? "Prioritise durable fabrics and versatile pieces you will wear often."
-      : "Choose versatile basics that can be mixed and matched across several outfits.",
-  }));
+  const season = colorProfile?.top_season || null;
+  const seasonPalette = season?.palette || [];
+  const seasonNeutrals = season?.neutrals || [];
+  const recommendedMetal = season?.metals?.recommended?.[0]?.name || "";
+  const features = colorProfile?.extracted_features || {};
+
+  return getOutfitTemplates(occasion).map((outfit, index) => {
+    let colorSwatches = [];
+    let colors = defaultColors;
+    let colorTip = "";
+
+    if (season && seasonPalette.length > 0) {
+      const p1 = seasonPalette[index % seasonPalette.length];
+      const p2 = seasonPalette[(index + 3) % seasonPalette.length];
+      const n1 =
+        seasonNeutrals.length > 0
+          ? seasonNeutrals[index % seasonNeutrals.length]
+          : null;
+      colorSwatches = [p1, p2, n1].filter(Boolean);
+      colors = colorSwatches.map((item) => item.name);
+      colorTip =
+        `Built from your estimated ${season.name} palette` +
+        (features.undertone ? ` (${features.undertone} undertone` : "") +
+        (features.contrast ? `, ${features.contrast} contrast)` : features.undertone ? ")" : "") +
+        (recommendedMetal ? `. Pair with ${recommendedMetal} accents.` : ".");
+    }
+
+    return {
+      ...outfit,
+      id: String(index + 1),
+      occasion,
+      budget,
+      aesthetic,
+      colors,
+      colorSwatches,
+      colorSeasonName: season?.name || "",
+      colorTip,
+      bodyTip: getFitTip(getBodyShape(bodyResult)),
+      budgetTip: normalize(budget).includes("premium")
+        ? "Prioritise durable fabrics and versatile pieces you will wear often."
+        : "Choose versatile basics that can be mixed and matched across several outfits.",
+    };
+  });
 }
